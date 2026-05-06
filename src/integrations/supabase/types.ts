@@ -14,16 +14,310 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activity_logs: {
+        Row: {
+          action: string
+          created_at: string
+          details: Json | null
+          id: string
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          details?: Json | null
+          id?: string
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          details?: Json | null
+          id?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      budget_plans: {
+        Row: {
+          category_id: string | null
+          created_at: string
+          id: string
+          limit_amount: number
+          month: number
+          user_id: string
+          year: number
+        }
+        Insert: {
+          category_id?: string | null
+          created_at?: string
+          id?: string
+          limit_amount: number
+          month: number
+          user_id: string
+          year: number
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string
+          id?: string
+          limit_amount?: number
+          month?: number
+          user_id?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "budget_plans_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      categories: {
+        Row: {
+          color: string
+          created_at: string
+          icon: string
+          id: string
+          is_default: boolean
+          name: string
+          type: Database["public"]["Enums"]["transaction_type"]
+          user_id: string | null
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          icon?: string
+          id?: string
+          is_default?: boolean
+          name: string
+          type: Database["public"]["Enums"]["transaction_type"]
+          user_id?: string | null
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          icon?: string
+          id?: string
+          is_default?: boolean
+          name?: string
+          type?: Database["public"]["Enums"]["transaction_type"]
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      currencies: {
+        Row: {
+          code: string
+          name: string
+          rate_to_idr: number
+          symbol: string
+        }
+        Insert: {
+          code: string
+          name: string
+          rate_to_idr?: number
+          symbol: string
+        }
+        Update: {
+          code?: string
+          name?: string
+          rate_to_idr?: number
+          symbol?: string
+        }
+        Relationships: []
+      }
+      financial_goals: {
+        Row: {
+          color: string
+          created_at: string
+          current_amount: number
+          deadline: string | null
+          id: string
+          target_amount: number
+          title: string
+          user_id: string
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          current_amount?: number
+          deadline?: string | null
+          id?: string
+          target_amount: number
+          title: string
+          user_id: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          current_amount?: number
+          deadline?: string | null
+          id?: string
+          target_amount?: number
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          default_currency: string
+          email: string
+          full_name: string
+          id: string
+          status: Database["public"]["Enums"]["account_status"]
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          default_currency?: string
+          email?: string
+          full_name?: string
+          id: string
+          status?: Database["public"]["Enums"]["account_status"]
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          default_currency?: string
+          email?: string
+          full_name?: string
+          id?: string
+          status?: Database["public"]["Enums"]["account_status"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          amount: number
+          amount_idr: number
+          category_id: string | null
+          created_at: string
+          currency: string
+          description: string | null
+          fee: number
+          final_amount: number
+          id: string
+          is_favorite: boolean
+          is_recurring: boolean
+          location: string | null
+          note: string | null
+          occurred_at: string
+          payment_method: Database["public"]["Enums"]["payment_method"]
+          receipt_url: string | null
+          tags: string[] | null
+          tax: number
+          title: string
+          type: Database["public"]["Enums"]["transaction_type"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount?: number
+          amount_idr?: number
+          category_id?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          fee?: number
+          final_amount?: number
+          id?: string
+          is_favorite?: boolean
+          is_recurring?: boolean
+          location?: string | null
+          note?: string | null
+          occurred_at?: string
+          payment_method?: Database["public"]["Enums"]["payment_method"]
+          receipt_url?: string | null
+          tags?: string[] | null
+          tax?: number
+          title: string
+          type: Database["public"]["Enums"]["transaction_type"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          amount_idr?: number
+          category_id?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          fee?: number
+          final_amount?: number
+          id?: string
+          is_favorite?: boolean
+          is_recurring?: boolean
+          location?: string | null
+          note?: string | null
+          occurred_at?: string
+          payment_method?: Database["public"]["Enums"]["payment_method"]
+          receipt_url?: string | null
+          tags?: string[] | null
+          tax?: number
+          title?: string
+          type?: Database["public"]["Enums"]["transaction_type"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transactions_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      account_status: "active" | "suspended"
+      app_role: "admin" | "user"
+      payment_method: "cash" | "balance" | "bank" | "ewallet"
+      transaction_type: "income" | "expense"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +444,11 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      account_status: ["active", "suspended"],
+      app_role: ["admin", "user"],
+      payment_method: ["cash", "balance", "bank", "ewallet"],
+      transaction_type: ["income", "expense"],
+    },
   },
 } as const
