@@ -8,35 +8,47 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Keuangaku Neo Brutalism Soft */
+    --background: 44 38% 96%;        /* off-white cream */
+    --foreground: 240 12% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 240 12% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 240 12% 12%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 258 70% 78%;          /* soft purple */
+    --primary-foreground: 240 20% 12%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 152 55% 80%;        /* mint green */
+    --secondary-foreground: 240 20% 12%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 44 25% 92%;
+    --muted-foreground: 240 6% 40%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 42 95% 78%;            /* warm yellow */
+    --accent-foreground: 240 20% 12%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --warm-orange: 22 92% 75%;       /* soft orange */
+    --warm-orange-foreground: 240 20% 12%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --success: 152 60% 55%;
+    --success-foreground: 0 0% 100%;
+    --info: 210 80% 70%;
 
-    --radius: 0.5rem;
+    --destructive: 0 78% 68%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 12% 12%;           /* thick black borders */
+    --input: 240 12% 12%;
+    --ring: 258 70% 60%;
+
+    --radius: 1.25rem;
+
+    --shadow-brutal: 6px 6px 0 0 hsl(240 12% 12%);
+    --shadow-brutal-sm: 3px 3px 0 0 hsl(240 12% 12%);
+    --shadow-brutal-lg: 10px 10px 0 0 hsl(240 12% 12%);
 
     --sidebar-background: 0 0% 98%;
 
@@ -56,33 +68,33 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --background: 240 15% 10%;
+    --foreground: 44 38% 96%;
+    --card: 240 14% 14%;
+    --card-foreground: 44 38% 96%;
+    --popover: 240 14% 14%;
+    --popover-foreground: 44 38% 96%;
+    --primary: 258 70% 72%;
+    --primary-foreground: 240 20% 8%;
+    --secondary: 152 45% 55%;
+    --secondary-foreground: 240 20% 8%;
+    --muted: 240 10% 20%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 42 85% 65%;
+    --accent-foreground: 240 20% 8%;
+    --warm-orange: 22 85% 65%;
+    --warm-orange-foreground: 240 20% 8%;
+    --success: 152 50% 50%;
+    --success-foreground: 0 0% 100%;
+    --info: 210 70% 65%;
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 44 38% 96%;
+    --input: 44 38% 96%;
+    --ring: 258 70% 72%;
+    --shadow-brutal: 6px 6px 0 0 hsl(44 38% 96%);
+    --shadow-brutal-sm: 3px 3px 0 0 hsl(44 38% 96%);
+    --shadow-brutal-lg: 10px 10px 0 0 hsl(44 38% 96%);
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -100,6 +112,17 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   }
+  h1,h2,h3,h4 { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .brutal { @apply border-2 border-border rounded-[var(--radius)] bg-card; box-shadow: var(--shadow-brutal); }
+  .brutal-sm { @apply border-2 border-border rounded-2xl bg-card; box-shadow: var(--shadow-brutal-sm); }
+  .brutal-lg { @apply border-2 border-border rounded-[2rem] bg-card; box-shadow: var(--shadow-brutal-lg); }
+  .brutal-hover { transition: transform .15s ease, box-shadow .15s ease; }
+  .brutal-hover:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 0 hsl(var(--border)); }
+  .brutal-press:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 0 hsl(var(--border)); }
 }
